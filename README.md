@@ -62,8 +62,9 @@ Windows: `.\scripts\init-project.ps1 -Destino C:\caminho\do\projeto -User`
 
 Ele copia `template/` para o projeto, declara os dois plugins no `.claude/settings.json` de lá
 (que é o `pyproject.toml` da metodologia: quem clonar o projeto recebe os plugins ao abrir a
-sessão), instala a blindagem de segredos e o portão do ciclo, e roda as baterias que os conferem.
-É idempotente, e `--user` estende a blindagem (não o portão) a todo repositório da máquina.
+sessão), instala a blindagem de segredos, o portão do ciclo e a conferência de lint antes de terminar, e
+roda as baterias que os conferem. É idempotente, e `--user` estende a blindagem (não o portão nem
+a conferência) a todo repositório da máquina.
 
 Depois, três comandos na sessão, na ordem, uma vez cada:
 
@@ -115,6 +116,19 @@ O portão lê a transcrição da sessão e das subagentes dela. Ele não vê edi
 (`sed`, heredoc) para conferir a ordem, e só existe no Claude Code. Caminho que não é código para
 o projeto (infra, dados) vai em `.claude/ciclo.json`, `{ "ignorar": ["^infra/"] }`, decisão do
 dono do projeto. Projeto já semeado recebe o portão rodando o `init-project` de novo.
+
+## Lint e tipos antes de terminar
+
+Em projeto Python com uv, o hook `.claude/hooks/lint-e-tipos-antes-de-terminar.js`, em `Stop` e
+`SubagentStop`, roda `ruff check`, `ruff format --check`, `mypy` e `lint-imports` quando o agente
+vai terminar. Se alguma acusar, devolve o trabalho ao agente com a saída; na segunda tentativa
+seguida libera e avisa, para não prender o agente num laço. A suíte fica de fora por ser lenta.
+
+Ele não barra o que não é lint sujo. Sem `pyproject.toml`, sai calado. Com o working tree igual ao
+HEAD, a sessão não mudou nada e não há o que conferir. Ferramenta que não está no ambiente do
+projeto (o uv responde `Failed to spawn`, como num worktree cortado de um commit antigo) é pulada,
+com aviso numa linha. Limite: quem commita antes de terminar deixa o tree limpo e passa sem
+conferência; a esteira continua sendo a garantia.
 
 ## Blindagem de segredos
 

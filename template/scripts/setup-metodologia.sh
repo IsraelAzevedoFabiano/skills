@@ -10,6 +10,8 @@ esac
 node .claude/hooks/test.js
 node scripts/aplicar-ciclo.js
 node .claude/hooks/test-ciclo.js
+node scripts/aplicar-lint.js
+node .claude/hooks/test-lint-e-tipos-antes-de-terminar.js
 if command -v claude >/dev/null 2>&1; then
   claude plugin marketplace add IsraelAzevedoFabiano/skills --scope project
   claude plugin install mattpocock-skills@claude-plugins-official --scope project
