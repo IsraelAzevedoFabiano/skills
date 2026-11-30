@@ -13,6 +13,10 @@ node scripts/aplicar-ciclo.js
 if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar o portao do ciclo" }
 node .claude/hooks/test-ciclo.js
 if ($LASTEXITCODE -ne 0) { throw "Falha na regressao do portao do ciclo" }
+node scripts/aplicar-lint.js
+if ($LASTEXITCODE -ne 0) { throw "Falha ao instalar a conferencia de lint" }
+node .claude/hooks/test-lint-e-tipos-antes-de-terminar.js
+if ($LASTEXITCODE -ne 0) { throw "Falha na regressao da conferencia de lint" }
 if (Get-Command claude -ErrorAction SilentlyContinue) {
   claude plugin marketplace add IsraelAzevedoFabiano/skills --scope project
   if ($LASTEXITCODE -ne 0) { throw "Falha ao configurar marketplace Claude" }

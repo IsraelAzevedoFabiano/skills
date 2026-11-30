@@ -38,8 +38,9 @@ New-Item -ItemType Directory -Force -Path (Join-Path $Destino "scripts") | Out-N
 Copy-Item -Force -Path (Join-Path $template ".claude\hooks\*") -Destination (Join-Path $Destino ".claude\hooks")
 Copy-Item -Force -Path (Join-Path $template ".codex\hooks\*") -Destination (Join-Path $Destino ".codex\hooks")
 Copy-Item -Force -Path (Join-Path $template "scripts\*") -Destination (Join-Path $Destino "scripts")
-Write-Host "  .claude\hooks\  block-secrets.js, casos.txt, test.js, ciclo-antes-do-commit.js, test-ciclo.js"
-Write-Host "  scripts\        aplicar-blindagem.js, aplicar-ciclo.js, setup-metodologia.sh, setup-metodologia.ps1"
+Write-Host "  .claude\hooks\  block-secrets.js, casos.txt, test.js, ciclo-antes-do-commit.js, test-ciclo.js,"
+Write-Host "                 lint-e-tipos-antes-de-terminar.js, test-lint-e-tipos-antes-de-terminar.js, uv-falso-da-bateria.js"
+Write-Host "  scripts\        aplicar-blindagem.js, aplicar-ciclo.js, aplicar-lint.js, setup-metodologia.sh, setup-metodologia.ps1"
 
 Write-Host ""
 Set-Location $Destino

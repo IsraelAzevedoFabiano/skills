@@ -9,7 +9,7 @@ function claude { $chamadasTeste.Add('claude ' + ($args -join ' ')); $global:LAS
 function codex { $chamadasTeste.Add('codex ' + ($args -join ' ')); $global:LASTEXITCODE = 0 }
 try {
   & (Join-Path $repoTeste 'scripts/init-project.ps1') -Destino $destinoTeste
-  foreach ($arquivo in @('.claude/settings.json', '.codex/hooks.json', '.codex/hooks/block-secrets.js', '.claude/hooks/ciclo-antes-do-commit.js')) {
+  foreach ($arquivo in @('.claude/settings.json', '.codex/hooks.json', '.codex/hooks/block-secrets.js', '.claude/hooks/ciclo-antes-do-commit.js', '.claude/hooks/lint-e-tipos-antes-de-terminar.js')) {
     if (-not (Test-Path -LiteralPath (Join-Path $destinoTeste $arquivo))) { throw "Ausente: $arquivo" }
   }
   foreach ($comando in @(
@@ -24,5 +24,9 @@ try {
   & (Join-Path $repoTeste 'scripts/init-project.ps1') -Destino $destinoTeste
   $hooks = Get-Content -Raw -LiteralPath (Join-Path $destinoTeste '.codex/hooks.json') | ConvertFrom-Json
   if (@($hooks.hooks.PreToolUse).Count -ne 1) { throw 'Hook duplicado' }
+  $claude = Get-Content -Raw -LiteralPath (Join-Path $destinoTeste '.claude/settings.json') | ConvertFrom-Json
+  foreach ($evento in @('Stop', 'SubagentStop')) {
+    if (@($claude.hooks.$evento).Count -ne 1) { throw "Conferencia de lint ausente ou duplicada em $evento" }
+  }
   Write-Host 'Comando unico: plugins dos dois CLIs, travas e repeticao conferidos com dublês.'
 } finally { Set-Location -LiteralPath $repoTeste }
