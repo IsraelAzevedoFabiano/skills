@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Semeia a metodologia em um projeto: plugins de skills e blindagem de segredos.
+# Semeia a metodologia em um projeto: plugins de skills, blindagem de segredos e rtk + caveman.
 #
 # Uso:  ./scripts/init-project.sh [caminho-do-projeto] [--user]
 #
@@ -58,3 +58,6 @@ if [ -n "$USER_FLAG" ]; then
   echo
   node "$REPO/scripts/sem-coautoria-ia.js"
 fi
+
+echo
+node "$REPO/scripts/instalar-rtk-caveman.js"

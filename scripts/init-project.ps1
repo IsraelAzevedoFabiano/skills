@@ -1,4 +1,4 @@
-# Semeia a metodologia em um projeto: plugins de skills e blindagem de segredos.
+# Semeia a metodologia em um projeto: plugins de skills, blindagem de segredos e rtk + caveman.
 #
 # Uso:  .\scripts\init-project.ps1 [-Destino <caminho>] [-User]
 #
@@ -51,3 +51,7 @@ if ($User) {
   node (Join-Path $repo "scripts\sem-coautoria-ia.js")
   if ($LASTEXITCODE -ne 0) { Write-Error "sem-coautoria-ia falhou." }
 }
+
+Write-Host ""
+node (Join-Path $repo "scripts\instalar-rtk-caveman.js")
+if ($LASTEXITCODE -ne 0) { Write-Error "instalar-rtk-caveman falhou." }

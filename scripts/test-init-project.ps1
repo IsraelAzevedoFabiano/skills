@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 $repoTeste = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $destinoTeste = Join-Path ([IO.Path]::GetTempPath()) ('skills-setup-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $destinoTeste | Out-Null
+$env:SKILLS_SEM_RTK_CAVEMAN = '1' # nao baixa rtk nem instala caveman na maquina de teste
 $chamadasTeste = [Collections.Generic.List[string]]::new()
 function claude { $chamadasTeste.Add('claude ' + ($args -join ' ')); $global:LASTEXITCODE = 0 }
 function codex { $chamadasTeste.Add('codex ' + ($args -join ' ')); $global:LASTEXITCODE = 0 }
