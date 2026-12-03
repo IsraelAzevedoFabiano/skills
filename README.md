@@ -33,6 +33,19 @@ Para atualizar um projeto ja semeado, repita o comando. No Codex, a revisao de c
 em `/hooks` continua obrigatoria apos uma alteracao; o instalador nao a ignora.
 Sem um CLI, seus hooks ficam preparados e a ausencia dos plugins e informada.
 
+O mesmo comando instala, **obrigatoriamente**, o `rtk` e o `caveman`
+(`scripts/instalar-rtk-caveman.js`; falha se algo der errado, e repetir e seguro):
+
+- `rtk`: edicao `rtk-oss` (rtk-ai/rtk, Apache-2.0; nunca `rtk-proxy` nem a BUSL), versao fixada,
+  binario baixado so se o SHA-256 conferir com o fixado no script. Vai para `~/.local/bin`
+  (no Windows, `rtk.exe`; ponha a pasta no PATH) e roda `rtk init -g --auto-patch`, que poe o hook
+  nativo do Claude Code e do Codex. Telemetria fica desligada. Para subir de versao, troque
+  `VERSAO` e os SHA-256 no script pelos do `checksums.txt` do release.
+- `caveman` (comunicacao enxuta): no Claude Code, o plugin `caveman` (escopo user). Exige o Claude CLI.
+  **Manual**: no Codex e no Antigravity o instalador nao faz nada. Rode uma vez
+  `npx @caveman-ai/cli@latest` (cobre Codex e demais agentes; `$caveman` no Codex) e confira no
+  Antigravity pelo `INSTALL.md` de JuliusBrussee/caveman.
+
 **Uma vez por máquina**, não por projeto. As duas linhas abaixo instalam no escopo `user`.
 
 ```bash
